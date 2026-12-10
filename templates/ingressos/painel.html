@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block conteudo %}
+<div class="intro linha">
+    <div>
+        <span class="rotulo">ADMINISTRAÇÃO</span>
+        <h1>Painel de operações</h1>
+    </div>
+    <a href="http://localhost:15672" target="_blank" rel="noopener">RabbitMQ Management ↗</a>
+</div>
+<div class="indicadores" id="indicadores"></div>
+<div class="linha titulo-secao">
+    <h2>Eventos</h2>
+    <a class="botao" href="{% url 'novo_evento' %}">Novo evento</a>
+</div>
+<div class="tabela">
+    <table>
+        <thead><tr><th>Nome</th><th>Status</th><th>Disponíveis</th><th>Total</th><th>Ações</th></tr></thead>
+        <tbody>
+            {% for e in eventos %}
+                <tr>
+                    <td>{{ e.nome }}</td>
+                    <td>{{ e.get_status_display }}</td>
+                    <td id="estoque-{{ e.id }}">{{ e.disponiveis }}</td>
+                    <td>{{ e.total }}</td>
+                    <td>
+                        <a href="{% url 'editar_evento' e.id %}">Editar</a>
+                        <form class="inline" method="post" action="{% url 'excluir_evento' e.id %}"
+                              onsubmit="return confirm('Excluir este evento?')">
+                            {% csrf_token %}
+                            <button class="secundario">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<section class="cartao">
+    <h2>Simular demanda</h2>
+    <form class="simular" method="post" action="{% url 'simular' %}">
+        {% csrf_token %}
+        <label>Evento
+            <select name="evento" required>
+                {% for e in eventos %}<option value="{{ e.id }}">{{ e.nome }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>Solicitações
+            <select name="quantidade"><option>10</option><option>50</option><option>100</option></select>
+        </label>
+        <button>Gerar compras</button>
+    </form>
+    <p class="muted">Cada solicitação reserva um ingresso e passa pelas três filas.</p>
+</section>
+<h2>Compras recentes</h2>
+<p class="muted">Atualização automática · últimas 200 compras</p>
+<div class="tabela">
+    <table>
+        <thead><tr><th>Cliente</th><th>Evento</th><th>Status</th><th>Erro</th></tr></thead>
+        <tbody id="compras"></tbody>
+    </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'app.js' %}"></script>
+<script>painel("{% url 'dados_painel' %}");</script>
+{% endblock %}

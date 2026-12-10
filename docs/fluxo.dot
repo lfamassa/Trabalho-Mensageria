@@ -1,0 +1,17 @@
+digraph fluxo {
+    graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.4", fontname="Arial"];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#397B82", fillcolor="#E9F5F4", fontcolor="#183546", margin="0.15,0.10"];
+    edge [fontname="Arial", fontsize=10, color="#536D7B", arrowsize=0.65];
+    compra [label="Django: reserva estoque e grava compra\n+ mensagem pendente em uma transação"];
+    pub [label="Publicador → fila pagamentos"];
+    pg [label="Worker de pagamentos · 6 s"];
+    decisao [shape=diamond, label="Aprovado?", fillcolor="#F2F5F8"];
+    rec [label="Recusado\nLibera reserva uma vez", fillcolor="#F8EDEB", color="#B56D62"];
+    emi [label="Publicador → fila ingressos\nWorker de emissão · 4 s"];
+    noti [label="Publicador → fila notificacoes\nWorker de notificação · 1 s"];
+    fim [label="CONCLUIDO\nIngressos disponíveis", fillcolor="#CFEAE6"];
+    compra -> pub -> pg -> decisao;
+    decisao -> rec [label="não"];
+    decisao -> emi [label="sim"];
+    emi -> noti -> fim;
+}

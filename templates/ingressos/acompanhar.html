@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block conteudo %}
+<div class="intro">
+    <span class="rotulo">ACOMPANHAMENTO</span>
+    <h1>{{ compra.evento.nome }}</h1>
+    <p>Compra {{ compra.id }}</p>
+</div>
+<section class="cartao">
+    <div class="linha">
+        <div>
+            <h2>{{ compra.nome }}</h2>
+            <p>{{ compra.quantidade }} ingresso(s) · R$ {{ compra.valor_total }}</p>
+        </div>
+        <span class="status" id="status">{{ compra.get_status_display }}</span>
+    </div>
+    <div class="etapas" id="etapas">
+        <span>Reserva</span>
+        <span>Pagamento</span>
+        <span>Emissão</span>
+        <span>Notificação</span>
+    </div>
+    <p id="erro" class="muted"></p>
+    <h3>Ingressos</h3>
+    <ul id="lista-ingressos"><li>Aguardando emissão.</li></ul>
+    <p class="muted">Atualização automática a cada segundo. Guarde o endereço desta página.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'app.js' %}"></script>
+<script>acompanhar("{% url 'status_compra' compra.id %}");</script>
+{% endblock %}

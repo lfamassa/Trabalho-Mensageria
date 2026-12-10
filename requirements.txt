@@ -1,0 +1,4 @@
+Django>=5.2,<5.3
+celery==5.7.0
+psycopg[binary]>=3.2,<3.3
+kombu==5.7.0

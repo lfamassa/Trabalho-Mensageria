@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<a href="{% url 'painel' %}">← Painel</a>
+<div class="intro">
+    <h1>{% if evento %}Editar evento{% else %}Cadastrar evento{% endif %}</h1>
+</div>
+<section class="cartao estreito">
+    {% if evento %}
+        <p>{{ evento.disponiveis }} ingressos disponíveis. O estoque será ajustado sem alterar as reservas existentes.</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>Salvar evento</button>
+    </form>
+</section>
+{% endblock %}

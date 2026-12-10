@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<div class="intro">
+    <span class="rotulo">AGENDA</span>
+    <h1>Próximos eventos</h1>
+    <p>Escolha um evento e reserve seus ingressos.</p>
+</div>
+<div class="grade">
+    {% for evento in eventos %}
+        <article class="cartao">
+            <span class="rotulo">{{ evento.data_hora|date:'d/m/Y · H:i' }}</span>
+            <h2>{{ evento.nome }}</h2>
+            <p>{{ evento.descricao }}</p>
+            <p>{{ evento.local }}</p>
+            <div class="linha">
+                <strong class="preco">R$ {{ evento.valor }}</strong>
+                <span>{{ evento.disponiveis }} disponíveis</span>
+            </div>
+            {% if evento.disponiveis %}
+                <a class="botao" href="{% url 'comprar' evento.id %}">Comprar ingressos</a>
+            {% else %}
+                <p class="aviso">Ingressos esgotados</p>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p>Nenhum evento disponível.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<div class="intro">
+    <h1>Acesso administrativo</h1>
+    <p>Entre para gerenciar eventos e acompanhar compras.</p>
+</div>
+<section class="cartao estreito">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button>Entrar</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,71 @@
+x-app: &app
+  build: .
+  environment:
+    POSTGRES_DB: ingressos
+    POSTGRES_USER: ingressos
+    POSTGRES_PASSWORD: ingressos_local
+    DB_HOST: db
+    CELERY_BROKER_URL: amqp://ingressos:ingressos_local@rabbitmq:5672//
+    SECRET_KEY: chave-local-demonstracao-nao-usar-em-producao
+    DEBUG: '1'
+  depends_on:
+    init:
+      condition: service_completed_successfully
+    rabbitmq:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ingressos
+      POSTGRES_USER: ingressos
+      POSTGRES_PASSWORD: ingressos_local
+    volumes:
+      - dados_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ingressos -d ingressos"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ingressos
+      RABBITMQ_DEFAULT_PASS: ingressos_local
+    ports:
+      - '127.0.0.1:15672:15672'
+    volumes:
+      - dados_rabbit:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  init:
+    <<: *app
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "python manage.py migrate && python manage.py preparar"]
+  web:
+    <<: *app
+    ports:
+      - '127.0.0.1:8000:8000'
+  publicador:
+    <<: *app
+    command: ["python", "manage.py", "publicar"]
+  pagamentos:
+    <<: *app
+    command: ["celery", "-A", "config", "worker", "-Q", "pagamentos", "-c", "1", "-l", "INFO", "-n", "pagamentos@%h"]
+  ingressos:
+    <<: *app
+    command: ["celery", "-A", "config", "worker", "-Q", "ingressos", "-c", "1", "-l", "INFO", "-n", "ingressos@%h"]
+  notificacoes:
+    <<: *app
+    command: ["celery", "-A", "config", "worker", "-Q", "notificacoes", "-c", "1", "-l", "INFO", "-n", "notificacoes@%h"]
+
+volumes:
+  dados_db:
+  dados_rabbit:

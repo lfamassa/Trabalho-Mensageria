@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Ingressos{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'estilo.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="marca" href="{% url 'eventos' %}">Ingressos<span>.</span></a>
+            <div>
+                <a href="{% url 'eventos' %}">Eventos</a>
+                <a href="{% url 'painel' %}">Painel administrativo</a>
+                {% if user.is_authenticated %}
+                    <form class="inline" method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="secundario">Sair</button>
+                    </form>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% for mensagem in messages %}
+            <p class="aviso {{ mensagem.tags }}">{{ mensagem }}</p>
+        {% endfor %}
+        {% block conteudo %}{% endblock %}
+    </main>
+    <footer>Sistema acadêmico · Pagamentos e notificações simulados</footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

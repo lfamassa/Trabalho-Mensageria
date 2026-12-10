@@ -1,0 +1,320 @@
+:root {
+    font-family: Arial,Helvetica,sans-serif;
+    color: #172d3c;
+    background: #f4f7f8;
+    font-size: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    background: #fff;
+    border-bottom: 1px solid #dce5e8;
+}
+
+nav,main,footer {
+    max-width: 1120px;
+    margin: auto;
+    padding: 20px 28px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+nav div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.marca {
+    font-weight: 800;
+    font-size: 25px;
+    color: #172d3c;
+}
+
+.marca span,.rotulo {
+    color: #087d80;
+}
+
+a {
+    color: #087d80;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+main {
+    min-height: 78vh;
+}
+
+.intro {
+    margin: 24px 0 30px;
+}
+
+.intro p,.muted {
+    color: #617581;
+}
+
+h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+.rotulo {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 20px;
+}
+
+.cartao {
+    background: white;
+    border: 1px solid #dce5e8;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.cartao h2 {
+    margin-top: 12px;
+}
+
+.linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.preco {
+    font-size: 22px;
+}
+
+.botao,button {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    background: #087d80;
+    color: white;
+    padding: 12px 18px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.botao:hover,button:hover {
+    background: #06686a;
+    text-decoration: none;
+}
+
+.grade .botao {
+    margin-top: 22px;
+}
+
+.secundario {
+    background: #e9eff1;
+    color: #253b48;
+    padding: 8px 10px;
+}
+
+.secundario:hover {
+    background: #d5e1e4;
+}
+
+.inline {
+    display: inline;
+}
+
+.estreito {
+    max-width: 620px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,select,textarea {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #bfcdd2;
+    border-radius: 5px;
+    font: inherit;
+    background: white;
+}
+
+form p {
+    margin: 0 0 17px;
+}
+
+.errorlist,.error {
+    color: #a33331;
+}
+
+.aviso {
+    padding: 12px;
+    background: #e1f1ef;
+    border-radius: 6px;
+}
+
+.aviso.error {
+    background: #fbe5e4;
+}
+
+.status {
+    background: #dcefee;
+    color: #08686a;
+    border-radius: 5px;
+    padding: 10px 14px;
+    font-weight: bold;
+}
+
+.etapas {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
+
+.etapas span {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    background: #e9eff1;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.etapas .ativa {
+    background: #087d80;
+    color: #fff;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.indicadores article {
+    padding: 16px;
+    background: white;
+    border: 1px solid #dce5e8;
+    border-radius: 8px;
+}
+
+.indicadores strong {
+    display: block;
+    font-size: 26px;
+    margin-top: 6px;
+    color: #087d80;
+}
+
+.indicadores span {
+    font-size: 13px;
+}
+
+.tabela {
+    overflow: auto;
+    background: white;
+    border: 1px solid #dce5e8;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+th,td {
+    padding: 13px;
+    border-bottom: 1px solid #e5ebed;
+}
+
+th {
+    background: #e2efef;
+    font-size: 13px;
+}
+
+.titulo-secao {
+    margin-bottom: 15px;
+}
+
+.simular {
+    display: flex;
+    gap: 16px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.simular label {
+    margin: 0;
+    min-width: 160px;
+}
+
+.simular select {
+    margin-top: 5px;
+}
+
+footer {
+    font-size: 13px;
+    color: #617581;
+}
+
+#lista-ingressos {
+    overflow-wrap: anywhere;
+}
+
+@media(max-width:600px) {
+    h1 {
+        font-size: 28px;
+    }
+    nav,main,footer {
+        padding: 16px;
+    }
+    .cartao {
+        padding: 16px;
+    }
+    .simular {
+        display: block;
+    }
+    .simular label {
+        margin-bottom: 12px;
+    }
+}
+

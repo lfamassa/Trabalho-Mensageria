@@ -1,0 +1,26 @@
+digraph sistema {
+    graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.32", ranksep="0.65", fontname="Arial", compound=true];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#397B82", fillcolor="#E9F5F4", fontcolor="#183546", margin="0.15,0.12"];
+    edge [fontname="Arial", fontsize=9, color="#536D7B", fontcolor="#536D7B", arrowsize=0.65];
+    browser [label="Navegador\nHTML + JavaScript", fillcolor="#F2F5F8"];
+    web [label="Django\nHTTP / formulários"];
+    db [label="PostgreSQL\nEventos, compras, ingressos,\nnotificações e outbox", shape=cylinder, fillcolor="#F2F5F8"];
+    pub [label="Publicador\nCelery send_task"];
+    subgraph cluster_broker {
+        label="RabbitMQ · exchange vendas"; fontsize=12; fontname="Arial"; color="#8CAAB0"; style="rounded";
+        p [label="pagamentos"];
+        i [label="ingressos"];
+        n [label="notificacoes"];
+    }
+    wp [label="Worker de pagamento\n6 s"];
+    wi [label="Worker de emissão\n4 s"];
+    wn [label="Worker de notificação\n1 s"];
+    browser -> web [label="HTTP"];
+    web -> db [label="reserva / consulta"];
+    db -> pub [label="outbox"];
+    pub -> p; pub -> i; pub -> n;
+    p -> wp; i -> wi; n -> wn;
+    wp -> db [constraint=false, style=dashed, label="status + próxima tarefa"];
+    wi -> db [constraint=false, style=dashed];
+    wn -> db [constraint=false, style=dashed];
+}

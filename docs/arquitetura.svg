@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="395" viewBox="0 0 1080 395">
+ <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#526D78"/></marker></defs>
+ <rect width="1080" height="395" fill="white"/>
+ <g fill="#E8F4F3" stroke="#397B82" stroke-width="2">
+  <rect x="15" y="15" width="185" height="63" rx="8"/><rect x="260" y="15" width="185" height="63" rx="8"/><rect x="505" y="15" width="250" height="63" rx="8"/><rect x="815" y="15" width="250" height="63" rx="8"/>
+ </g>
+ <g font-family="Arial,sans-serif" text-anchor="middle" fill="#173444" font-size="18" font-weight="bold">
+  <text x="107" y="40">Navegador</text><text x="352" y="40">Django</text><text x="630" y="40">PostgreSQL</text><text x="940" y="40">Publicador</text>
+ </g>
+ <g font-family="Arial,sans-serif" text-anchor="middle" fill="#526D78" font-size="15"><text x="107" y="61">HTML / JavaScript</text><text x="352" y="61">HTTP / reservas</text><text x="630" y="61">Dados + outbox</text><text x="940" y="61">Celery send_task</text></g>
+ <g stroke="#526D78" stroke-width="2" marker-end="url(#a)" fill="none"><path d="M200 46 H256"/><path d="M445 46 H501"/><path d="M755 46 H811"/><path d="M940 78 V106 H540 V128"/></g>
+ <rect x="15" y="130" width="1050" height="122" rx="10" fill="#F4F8F8" stroke="#9AB5BA" stroke-width="2"/>
+ <text x="540" y="157" font-family="Arial,sans-serif" text-anchor="middle" fill="#173444" font-size="19" font-weight="bold">RabbitMQ — exchange direct vendas</text>
+ <g fill="#D7ECEA" stroke="#397B82" stroke-width="2"><rect x="38" y="172" width="310" height="60" rx="7"/><rect x="385" y="172" width="310" height="60" rx="7"/><rect x="732" y="172" width="310" height="60" rx="7"/></g>
+ <g font-family="Arial,sans-serif" text-anchor="middle" fill="#173444" font-size="19" font-weight="bold"><text x="193" y="208">pagamentos</text><text x="540" y="208">ingressos</text><text x="887" y="208">notificacoes</text></g>
+ <g stroke="#526D78" stroke-width="2" marker-end="url(#a)" fill="none"><path d="M193 232 V281"/><path d="M540 232 V281"/><path d="M887 232 V281"/></g>
+ <g fill="#E8F4F3" stroke="#397B82" stroke-width="2"><rect x="38" y="283" width="310" height="66" rx="8"/><rect x="385" y="283" width="310" height="66" rx="8"/><rect x="732" y="283" width="310" height="66" rx="8"/></g>
+ <g font-family="Arial,sans-serif" text-anchor="middle" fill="#173444" font-size="17" font-weight="bold"><text x="193" y="309">Worker de pagamento</text><text x="540" y="309">Worker de emissão</text><text x="887" y="309">Worker de notificação</text></g>
+ <g font-family="Arial,sans-serif" text-anchor="middle" fill="#526D78" font-size="15"><text x="193" y="331">6 segundos</text><text x="540" y="331">4 segundos</text><text x="887" y="331">1 segundo</text><text x="540" y="382">Cada worker atualiza o PostgreSQL e registra a próxima etapa, quando aplicável.</text></g>
+</svg>

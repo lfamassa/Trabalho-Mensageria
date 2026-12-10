@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<a href="{% url 'eventos' %}">← Eventos</a>
+<div class="intro">
+    <h1>{{ evento.nome }}</h1>
+    <p>{{ evento.local }} · {{ evento.data_hora|date:'d/m/Y H:i' }}</p>
+</div>
+<section class="cartao estreito">
+    <p>Valor unitário: <strong>R$ {{ evento.valor }}</strong> · {{ evento.disponiveis }} disponíveis</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>Reservar e comprar</button>
+    </form>
+    <p class="muted">A compra é registrada imediatamente. As demais etapas ocorrem em segundo plano.</p>
+</section>
+{% endblock %}
